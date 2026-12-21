@@ -12,8 +12,11 @@ export default async function handler(req: any, res: any) {
     const surname = String(body.surname ?? '').trim();
     const email = String(body.email ?? '').trim().toLowerCase();
     const consent = body.consent === true;
+    const schoolClass = String(body.schoolClass ?? '').trim();
+    const mealPreference = String(body.mealPreference ?? '').trim();
+    const intolerances = String(body.intolerances ?? '').trim() || 'Keine angegeben';
 
-    if (!name || !surname || !email || !consent) {
+    if (!name || !surname || !email || !schoolClass || !mealPreference || !consent) {
       return res.status(400).json({ error: 'Bitte alle Pflichtfelder ausfüllen.' });
     }
 
@@ -47,6 +50,15 @@ export default async function handler(req: any, res: any) {
             <li><strong>Twint:</strong> +41 76 481 39 23</li>
             <li><strong>Verwendungszweck:</strong> Klassentreffen ${escapeHtml(name)} ${escapeHtml(surname)}</li>
           </ul>
+          <h2>Deine Angaben</h2>
+          <ul>
+            <li><strong>Name:</strong> ${escapeHtml(name)}</li>
+            <li><strong>Vorname:</strong> ${escapeHtml(surname)}</li>
+            <li><strong>E-Mail:</strong> ${escapeHtml(email)}</li>
+            <li><strong>Klasse:</strong> ${escapeHtml(schoolClass)}</li>
+            <li><strong>Essenspräferenz:</strong> ${escapeHtml(mealPreference)}</li>
+            <li><strong>Unverträglichkeiten:</strong> ${escapeHtml(intolerances)}</li>
+          </ul>
           <p>Sobald wir die Zahlung erhalten haben, senden wir dir eine separate Bestätigung.</p>
           <p>Bis bald!<br>Das Organisationsteam</p>
         </div>
@@ -66,6 +78,9 @@ export default async function handler(req: any, res: any) {
           <li><strong>Vorname:</strong> ${escapeHtml(surname)}</li>
           <li><strong>E-Mail:</strong> ${escapeHtml(email)}</li>
           <li><strong>Status:</strong> Zahlung ausstehend</li>
+          <li><strong>Klasse:</strong> ${escapeHtml(schoolClass)}</li>
+          <li><strong>Essenspräferenz:</strong> ${escapeHtml(mealPreference)}</li>
+          <li><strong>Unverträglichkeiten:</strong> ${escapeHtml(intolerances)}</li>
         </ul>
       `,
     };

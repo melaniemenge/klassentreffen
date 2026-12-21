@@ -18,6 +18,9 @@ function App() {
   const [consent, setConsent] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState("");
+  const [schoolClass, setSchoolClass] = useState("");
+  const [mealPreference, setMealPreference] = useState("");
+  const [intolerances, setIntolerances] = useState("");
 
   const toggleAccordion = (index: number) => {
     setOpenAccordion(openAccordion === index ? null : index);
@@ -32,7 +35,7 @@ function App() {
       const response = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, surname, email, consent }),
+        body: JSON.stringify({ name, surname, email, schoolClass, mealPreference, intolerances, consent }),
       });
       const result = await response.json() as { error?: string };
 
@@ -45,6 +48,9 @@ function App() {
       setName("");
       setSurname("");
       setEmail("");
+      setSchoolClass("");
+      setMealPreference("");
+      setIntolerances("");
       setConsent(false);
     } catch (error) {
       setSubmitStatus('error');
@@ -90,7 +96,7 @@ function App() {
         <div className="mt-6 sm:mt-10 rounded-2xl border-2 border-primary/30 bg-card/80 p-5 sm:p-8 shadow-lg backdrop-blur-sm">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground">Jetzt anmelden</p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-semibold">Fürs Klassentreffen anmelden</h2>
+            <h2 className="mt-5 text-2xl sm:text-3xl font-semibold">Fürs Klassentreffen anmelden</h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground">
               Trage dich ein und erhalte die Zahlungsinformationen per E-Mail.
             </p>
@@ -101,6 +107,21 @@ function App() {
               <input className='border border-primary/30 bg-white/70 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/30' type="text" name="surname" placeholder="Nachname" required value={surname} onChange={(e) => setSurname(e.target.value)} />
             </div>
             <input className='border border-primary/30 bg-white/70 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/30' type="email" name="email" placeholder="E-Mail-Adresse" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input className='border border-primary/30 bg-white/70 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/30' type="text" name="schoolClass" placeholder="Klasse / Abschlussklasse (z. B. 3B)" required value={schoolClass} onChange={(e) => setSchoolClass(e.target.value)} />
+            <fieldset>
+              <legend className="mb-2 text-sm font-medium">Essenspräferenz</legend>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="flex cursor-pointer items-center gap-2 rounded-md border border-primary/30 bg-white/70 p-3 text-sm">
+                  <input type="radio" name="mealPreference" value="Fleisch" required checked={mealPreference === 'Fleisch'} onChange={(e) => setMealPreference(e.target.value)} />
+                  Fleisch
+                </label>
+                <label className="flex cursor-pointer items-center gap-2 rounded-md border border-primary/30 bg-white/70 p-3 text-sm">
+                  <input type="radio" name="mealPreference" value="Vegetarisch" required checked={mealPreference === 'Vegetarisch'} onChange={(e) => setMealPreference(e.target.value)} />
+                  Vegetarisch
+                </label>
+              </div>
+            </fieldset>
+            <textarea className='border border-primary/30 bg-white/70 rounded-md p-3 w-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/30' name="intolerances" placeholder="Unverträglichkeiten / Allergien (optional)" rows={3} value={intolerances} onChange={(e) => setIntolerances(e.target.value)} />
             <div className="flex items-start">
               <input id="consent" type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border border-primary/30 text-primary focus:ring-2 focus:ring-primary/20" />
               <label htmlFor="consent" className="ml-2 block text-sm text-muted-foreground">
