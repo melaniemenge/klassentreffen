@@ -64,7 +64,7 @@ function App() {
         <img src={glass} className="pointer-events-none absolute -left-12 bottom-4 h-24 w-24 sm:-left-8 sm:bottom-6 sm:h-24 sm:w-24 md:-left-16 md:h-32 md:w-32" style={{ color: 'var(--text-h)' }} />
         <img src={glasses} className="pointer-events-none absolute -right-4 bottom-8 h-24 w-24 sm:-right-8 sm:h-24 sm:w-24 md:h-32 md:w-32 md:block" style={{ color: 'var(--text-h)' }} />
         <img src={girlande} className="pointer-events-none absolute -left-6 -top-4 h-32 w-32 sm:-left-8 sm:h-40 sm:w-40 md:-left-8 md:h-48 md:w-48" style={{ color: 'var(--text-h)' }} />
-      <div className="relative overflow-hidden text-primary">
+      <div className="relative overflow-hidden text
         <header className="text-center relative z-10 flex flex-col items-center justify-center px-4 py-8">
           <img src={zehnJahre} alt="10 Jahre" className="h-24 w-auto sm:h-32 md:h-40" />
           <img src={hands} alt="Hands" className="pointer-events-none h-40 w-80 sm:h-28 sm:w-56 md:h-40 md:w-80" style={{ filter: 'invert(0.25) brightness(0.3)' }} />
@@ -96,7 +96,7 @@ function App() {
         <div className="mt-6 sm:mt-10 rounded-2xl border-2 border-primary/30 bg-card/80 p-5 sm:p-8 shadow-lg backdrop-blur-sm">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground">Jetzt anmelden</p>
-            <h2 className="mt-5 text-2xl sm:text-3xl font-semibold">Fürs Klassentreffen anmelden</h2>
+            <h2 className="mt-10 text-2xl sm:text-3xl font-semibold">Fürs Klassentreffen anmelden</h2>
             <p className="mt-2 text-sm sm:text-base text-muted-foreground">
               Trage dich ein und erhalte die Zahlungsinformationen per E-Mail.
             </p>
@@ -165,7 +165,8 @@ function App() {
             </button>
             {openAccordion === 0 && (
               <div className="px-3 sm:px-8 pb-3 sm:pb-8 text-sm sm:text-base">
-                <p>Die Anmeldung erfolgt über dieses Formular. Die Bestätigung wird erst nach Zahlungseingang per E-Mail versendet.</p>
+                <p>Die Anmeldung erfolgt über diese Website. Die Bestätigung wird erst nach Zahlungseingang per E-Mail versendet.</p>
+                <p>Die Anmeldefrist endet am 30. April 2027.</p>
               </div>
             )}
           </div>

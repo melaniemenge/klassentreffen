@@ -30,8 +30,8 @@ export default async function handler(req: any, res: any) {
       return res.status(500).json({ error: 'Der E-Mail-Dienst ist derzeit nicht verfügbar.' });
     }
 
-    const sender = 'Klassentreffen 2027 <klassentreffen@melaniemenge.ch>';
-    const recipient = 'klassentreffen@melaniemenge.ch';
+    const sender = 'Klassentreffen 2027 <klassentreffen2027@proton.me>';
+    const recipient = 'klassentreffen2027@proton.me';
 
     const participantEmail = {
       from: sender,
@@ -41,7 +41,9 @@ export default async function handler(req: any, res: any) {
       html: `
         <div style="font-family:Arial,sans-serif;color:#222;max-width:600px">
           <h1>Hallo ${escapeHtml(name)} ${escapeHtml(surname)}</h1>
-          <p>Danke für deine Anmeldung zum Klassentreffen 2027.</p>
+          <p>Wir freuen uns, dass du beim Klassentreffen 2027 dabei bist! 🥳</p>
+          <p>Deine Teilnahme kostet 50 CHF – damit sind der Apero und die Raumkosten gedeckt.</p>
+          <p>Um dich definitiv anzumelden, zahle diesen Betrag bis zum 30. April 2027 an unsere Buchhalterin, Lea Bührer. 💸</p>
           <p><strong>Wichtig:</strong> Deine Anmeldung ist erst definitiv bestätigt, sobald deine Zahlung eingegangen ist.</p>
           <h2>Zahlungsdetails</h2>
           <ul>
